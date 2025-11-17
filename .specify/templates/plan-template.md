@@ -31,7 +31,103 @@
 
 *GATE: Must pass before Phase 0 research. Re-check after Phase 1 design.*
 
-[Gates determined based on constitution file]
+### KISS Compliance
+- [ ] Solution is simpler than alternatives considered
+- [ ] Code structure is easy to understand and modify
+- [ ] No premature optimization or over-engineering
+
+### SRP Compliance
+- [ ] Each component has a single, well-defined responsibility
+- [ ] Naming follows detailed conventions (verb_noun_pattern, PascalCase, etc.)
+- [ ] No ambiguous abbreviations or generic names
+
+### DRY Compliance
+- [ ] No duplicate logic or code patterns
+- [ ] Shared functionality is properly abstracted
+- [ ] Configuration and data structures are centralized
+
+### YAGNI Compliance
+- [ ] Only implements features with demonstrated requirements
+- [ ] No speculative functionality for "future needs"
+- [ ] Infrastructure is minimal but sufficient
+
+### Production Data Accuracy Compliance
+- [ ] Data validation and quality checks are included
+- [ ] Error handling provides sufficient context for debugging
+- [ ] Data lineage is traceable from source to destination
+- [ ] Idempotent transformations and audit trails are implemented
+
+### Modification-First Development Compliance
+- [ ] Existing components analyzed for modification opportunities
+- [ ] New functionality extends current patterns when possible
+- [ ] New components justified through demonstrated reuse requirements
+- [ ] Modification rationale documented when complexity increases
+
+### Zero Hallucination Compliance Compliance
+- [ ] All database fields, API endpoints, and data structures verified through Context7 research
+- [ ] No fake or assumed data allowed in any artifact
+- [ ] All library API usage verified against official documentation
+- [ ] Code examples confirmed to work as documented
+- [ ] Technical specifications cross-referenced with authoritative sources
+- [ ] External dependencies vetted for security and maintenance status
+- [ ] Every technical claim, field, and endpoint validated against authoritative sources
+- [ ] ALL outputs fact-checked via Context7 before approval
+- [ ] Hallucination cleanup performed for any identified fake information
+- [ ] Database schemas match actual implementations
+- [ ] API endpoints tested for existence and functionality
+- [ ] Data structures validated against real implementations
+- [ ] Documentation references link to existing sources
+
+### Context7 Research Protocol with Double-Check Verification Compliance
+- [ ] Research includes all 7 context sources (Primary, Secondary, Community, Expert, Comparative, Historical, Practical)
+- [ ] Critical technical decisions undergo Context7 double-checking before approval
+- [ ] Research documented with sources and timestamps
+- [ ] Conflicting information resolved through additional investigation
+- [ ] Implementation decisions reference specific research findings
+- [ ] Research findings reviewed and validated by team member
+- [ ] Verification process repeated for conflicting or ambiguous information
+- [ ] Critical decisions validated (schemas, APIs, libraries, security, integrations, data structures)
+
+### Simplified Parameter Validation Compliance
+- [ ] Validation implemented through decorators or middleware
+- [ ] Simple validation functions with clear, single responsibilities
+- [ ] Reusable validation components for common patterns (email, phone, dates, etc.)
+- [ ] Validation errors consistent in format and messaging
+- [ ] Complex validation rules broken down into simple, composable functions
+- [ ] Validation fails fast with clear error messages
+- [ ] Custom validation logic documented with examples
+
+### Unified Error Handling Compliance
+- [ ] Centralized error handling system with consistent error formats
+- [ ] Error categorization implemented (validation, business, system, security errors)
+- [ ] All errors logged with sufficient context for debugging
+- [ ] Error messages user-friendly and actionable where appropriate
+- [ ] Standard HTTP status codes used for API responses
+- [ ] Internal errors sanitized before user display
+- [ ] Critical errors trigger appropriate alerts and notifications
+- [ ] Error response format matches standardized structure
+
+### Essential Functions Only Compliance
+- [ ] Every function has at least one active caller or usage
+- [ ] No duplicate functionality across different functions
+- [ ] Functions with similar logic consolidated into single implementation
+- [ ] Dead code and unused imports eliminated
+- [ ] Wrapper functions provide meaningful additional value
+- [ ] No "just in case" functions for hypothetical future needs
+- [ ] Function usage analysis completed for all implemented functions
+- [ ] Duplicate implementations identified and consolidated
+
+### External API Information Verification Standards Compliance
+- [ ] jq is used for parsing and analyzing JSON responses from external APIs during verification
+- [ ] API structure validation uses jq filters rather than manual inspection or string manipulation
+- [ ] JSON data analysis during research is performed through jq for accuracy and reliability
+- [ ] API response format verification includes jq-based validation of structure and content
+- [ ] Tool usage for verification is consistent across all external API research activities
+- [ ] Etsy API information verification uses jq for JSON structure analysis
+- [ ] Etsy API endpoint validation uses jq to verify response formats and data types
+- [ ] Etsy API schema verification is performed through jq filters and validation
+- [ ] Error handling in verification accounts for API response variations using jq error detection
+- [ ] API documentation verification cross-references actual jq-processed responses
 
 ## Project Structure
 

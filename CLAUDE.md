@@ -2,9 +2,54 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Constitutional Compliance
+
+**MANDATORY**: Before performing any work, you MUST read and follow `.claude/commands/speckit.constitution.md` every time. This contains the complete constitution that governs all development activities. All code, decisions, and implementations MUST comply with the eleven core principles:
+
+1. KISS (Keep It Simple, Stupid)
+2. SRP (Single Responsibility Principle) with Detailed Naming Conventions
+3. DRY (Don't Repeat Yourself)
+4. YAGNI (You Aren't Gonna Need It)
+5. Production Data Accuracy
+6. Modification-First Development
+7. Zero Hallucination Compliance with Mandatory Fact-Checking
+8. Context7 Research Protocol with Double-Check Verification
+9. Simplified Parameter Validation
+10. Unified Error Handling
+11. Essential Functions Only
+
+**Compliance Requirements**:
+- Read the full constitution before starting any work
+- **MANDATORY**: Read all files in `docs/` directory before ANY planning or architectural work
+- Follow all validation and error handling patterns specified
+- Ensure all functions are necessary and non-redundant
+- Apply fact-checking and research protocols for all technical decisions
+- Use simplified parameter validation and unified error handling approaches
+
 ## Project Overview
 
-This appears to be a new Dagster project (foak-dagster). Dagster is a data orchestrator for building and managing data pipelines.
+This is an Etsy Data Extraction System built with Dagster (foak-dagster). Dagster is a data orchestrator for building and managing data pipelines.
+
+## Documentation Requirements
+
+**CRITICAL**: Before performing ANY planning, architectural decisions, or implementation work, you MUST:
+
+1. Read ALL files in the `docs/` directory:
+   - `README.md` - Essential documentation overview
+   - `sql-schema.sql` - PostgreSQL schema and function declarations
+   - `etsy-function-declarations.md` - Python function signatures and organization
+   - `file-structure.md` - Project structure documentation
+   - `use-cases.md` - Complete use cases and implementation examples
+
+2. Understand the complete system architecture:
+   - 25 verified Etsy API v3 entities
+   - PostgreSQL database schema with advanced indexing
+   - Dagster-based data pipeline orchestration
+   - OAuth2 authentication and rate limiting
+
+3. Verify all technical decisions against the documentation to ensure **Zero Hallucination Compliance**
+
+Failure to read and understand the complete documentation before work violates constitutional principles.
 
 ## Initial Setup Commands
 
@@ -104,7 +149,16 @@ pytest tests/test_assets.py
 
 ## Notes
 
-- This project is currently empty and needs to be initialized
-- Consider using `dagster project scaffold` to create the basic structure
+- This project implements the Etsy Data Extraction System as documented in `docs/`
+- The system handles 25 verified Etsy API v3 entities with PostgreSQL storage
+- All development must follow the constitutional principles and documentation specifications
 - Ensure you have Python virtual environment set up before installing dependencies
 - Dagster webserver provides UI for pipeline visualization and execution at http://localhost:3000
+
+## Documentation Compliance
+
+**REMINDER**: Always start by reading `docs/README.md` and all documentation files before any work. This ensures:
+- Accurate understanding of the 25-entity system architecture
+- Compliance with verified API specifications
+- Proper implementation of PostgreSQL schema
+- Correct use of Dagster patterns and conventions
