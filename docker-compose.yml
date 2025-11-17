@@ -1,0 +1,116 @@
+services:
+  # PostgreSQL database service
+  postgres:
+    image: postgres:15-alpine
+    container_name: dagster-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: dagster_user
+      POSTGRES_PASSWORD: dagster_password
+      POSTGRES_DB: dagster_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U dagster_user -d dagster_db"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    networks:
+      - dagster-network
+
+  # Redis service for caching and coordination
+  redis:
+    image: redis:7-alpine
+    container_name: dagster-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+    networks:
+      - dagster-network
+
+  # Dagster Webserver (using dagit command)
+  dagster-webserver:
+    image: python:3.11-slim
+    container_name: dagster-webserver
+    restart: unless-stopped
+    environment:
+      DAGSTER_PG_HOST: postgres
+      DAGSTER_PG_PORT: 5432
+      DAGSTER_PG_USERNAME: dagster_user
+      DAGSTER_PG_PASSWORD: dagster_password
+      DAGSTER_PG_DB: dagster_db
+      DAGSTER_REDIS_HOST: redis
+      DAGSTER_REDIS_PORT: 6379
+      DAGSTER_HOME: /opt/dagster/dagster_home
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./dagster_home:/opt/dagster/dagster_home
+      - ./src:/opt/dagster/src
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      bash -c "
+        pip install -q dagster dagit dagster-postgres &&
+        cd /opt/dagster &&
+        dagit -h 0.0.0.0 -p 3000 -m src.definitions
+      "
+    networks:
+      - dagster-network
+
+  # Dagster Daemon
+  dagster-daemon:
+    image: python:3.11-slim
+    container_name: dagster-daemon
+    restart: unless-stopped
+    environment:
+      DAGSTER_PG_HOST: postgres
+      DAGSTER_PG_PORT: 5432
+      DAGSTER_PG_USERNAME: dagster_user
+      DAGSTER_PG_PASSWORD: dagster_password
+      DAGSTER_PG_DB: dagster_db
+      DAGSTER_REDIS_HOST: redis
+      DAGSTER_REDIS_PORT: 6379
+      DAGSTER_HOME: /opt/dagster/dagster_home
+    volumes:
+      - ./dagster_home:/opt/dagster/dagster_home
+      - ./src:/opt/dagster/src
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: >
+      bash -c "
+        pip install -q dagster dagster-postgres &&
+        cd /opt/dagster &&
+        dagster daemon -m src.definitions
+      "
+    networks:
+      - dagster-network
+
+# Named volumes for persistent data storage
+volumes:
+  postgres_data:
+    driver: local
+  redis_data:
+    driver: local
+
+# Custom network for service communication
+networks:
+  dagster-network:
+    driver: bridge

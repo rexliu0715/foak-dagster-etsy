@@ -1,0 +1,19 @@
+# Core Dagster packages
+dagster>=1.0.0
+dagster-postgres>=1.0.0
+dagster-redis>=1.0.0
+
+# Optional integrations (uncomment as needed)
+# dagster-aws>=1.0.0
+# dagster-gcp>=1.0.0
+# dagster-docker>=1.0.0
+# dagster-k8s>=1.0.0
+
+# Development and testing
+pytest>=7.0.0
+pytest-dagster>=1.0.0
+
+# Data processing (uncomment as needed)
+# pandas>=2.0.0
+# numpy>=1.24.0
+# sqlalchemy>=2.0.0

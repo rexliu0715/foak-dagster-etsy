@@ -1,0 +1,47 @@
+# Development override for docker-compose.yml
+# This file automatically extends docker-compose.yml when present
+
+services:
+  # Development-specific configurations for Dagster Webserver
+  dagster-webserver:
+    environment:
+      # More verbose logging for development
+      - DAGSTER_LOG_LEVEL=DEBUG
+
+  # Development-specific configurations for Dagster Daemon
+  dagster-daemon:
+    environment:
+      # More verbose logging for development
+      - DAGSTER_LOG_LEVEL=DEBUG
+
+  # Development service for running ad-hoc commands
+  dagster-cli:
+    image: python:3.11-slim
+    container_name: dagster-cli
+    environment:
+      - DAGSTER_PG_HOST=postgres
+      - DAGSTER_PG_PORT=5432
+      - DAGSTER_PG_USERNAME=dagster_user
+      - DAGSTER_PG_PASSWORD=dagster_password
+      - DAGSTER_PG_DB=dagster_db
+      - DAGSTER_HOME=/opt/dagster/dagster_home
+    volumes:
+      - ./dagster_home:/opt/dagster/dagster_home
+      - ./src:/opt/dagster/src
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    networks:
+      - dagster-network
+    working_dir: /opt/dagster
+    # Install Dagster and provide bash shell
+    command: >
+      bash -c "
+        pip install -q dagster dagster-postgres &&
+        bash
+      "
+    # Override to keep container running for multiple commands
+    stdin_open: true
+    tty: true
